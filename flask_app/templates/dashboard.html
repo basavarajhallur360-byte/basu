@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h2 class="fw-bold mb-1">{{ farmer.full_name }}</h2>
+      <div class="text-muted small">
+        Farmer ID: <strong>{{ farmer.farmer_code }}</strong> · {{ farmer.village }}, {{ farmer.district }}, {{ farmer.state }} · {{ farmer.land_area_acres }} Acres ({{ farmer.main_crop }})
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('apply_procurement') }}" class="btn btn-agri-primary">Apply for Procurement</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">Logout</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-bold">Your Applications &amp; Tokens</div>
+      <div class="card-body">
+        {% for app in applications %}
+        <div class="border rounded p-3 mb-3 bg-light">
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+            <strong>{{ app.application_id }} · Token {{ app.token_number }}</strong>
+            <span class="status-pill-lg status-open">{{ app.status }}</span>
+          </div>
+          <div class="small text-muted mt-1">
+            {{ app.crop_name }} ({{ app.quantity_quintals }} Qtls) · {{ app.centre_name }} · Date: {{ app.allocated_date or app.preferred_date }} · Est. Payout: Rs {{ "{:,.0f}".format(app.estimated_payout) }}
+          </div>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No procurement applications yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-bold">Latest Notifications</div>
+      <ul class="list-group list-group-flush">
+        {% for n in alerts %}
+        <li class="list-group-item">
+          <small class="text-success fw-semibold">{{ n.category }}</small>
+          <div class="fw-semibold">{{ n.title }}</div>
+          <div class="small text-muted">{{ n.message }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+:root {
+  --forest-emerald: #1B5E20;
+  --fresh-leaf: #4CAF50;
+  --harvest-yellow: #FBC02D;
+  --harvest-cream: #FFF9C4;
+  --portal-bg: #F7FBF1;
+  --text-dark: #191D17;
+}
+
+body {
+  background-color: var(--portal-bg);
+  color: var(--text-dark);
+  font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+}
+
+.navbar-agri {
+  background-color: var(--forest-emerald);
+}
+
+.btn-agri-primary {
+  background-color: #00450D;
+  color: #ffffff;
+  border: none;
+  min-height: 46px;
+}
+
+.btn-agri-primary:hover {
+  background-color: var(--forest-emerald);
+  color: #ffffff;
+}
+
+.btn-harvest {
+  background-color: var(--harvest-yellow);
+  color: #261A00;
+  font-weight: 600;
+}
+
+.status-pill-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-open {
+  background-color: #C8FFC0;
+  color: #002204;
+}
+
+.status-fast {
+  background-color: var(--harvest-cream);
+  color: #261A00;
+  border: 1px solid var(--harvest-yellow);
+}
+
+.status-closed {
+  background-color: #FFDAD6;
+  color: #93000A;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

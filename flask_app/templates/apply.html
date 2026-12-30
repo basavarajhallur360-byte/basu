@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-1">Apply for Procurement</h2>
+        <p class="text-muted mb-4">Select your crop schedule and quantity to receive an Application ID and Token Number.</p>
+        <form method="post" class="d-grid gap-3">
+          <div>
+            <label class="form-label fw-semibold">Crop &amp; Procurement Centre *</label>
+            <select id="apply-schedule-select" name="schedule_id" class="form-select form-select-lg" required>
+              {% for s in schedules %}
+              <option value="{{ s.id }}" data-msp="{{ s.msp_rate }}">
+                {{ s.crop_name }} — {{ s.centre_name }} ({{ s.district }}) · {{ s.start_date }} to {{ s.last_date }} ({{ s.available_slots }} left)
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Quantity (Quintals) *</label>
+              <input id="apply-qty-input" type="number" step="0.5" min="0.5" value="25" name="quantity_quintals" class="form-control form-control-lg" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Available Procurement Date *</label>
+              <input type="date" name="preferred_date" class="form-control form-control-lg" required />
+            </div>
+          </div>
+          <div>
+            <label class="form-label fw-semibold">Vehicle / Tractor Number *</label>
+            <input type="text" name="vehicle_number" class="form-control form-control-lg" placeholder="e.g., HR-05-AT-4412" required />
+          </div>
+          <div class="p-3 rounded border border-warning bg-warning-subtle d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Estimated MSP Payout</span>
+            <strong id="estimated-payout-display" class="fs-4 text-success tabular-nums">Rs 0</strong>
+          </div>
+          <button type="submit" class="btn btn-agri-primary">Submit &amp; Generate Digital Token</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

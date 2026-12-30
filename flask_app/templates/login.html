@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-1">Farmer Login</h2>
+        <p class="text-muted mb-4">Sign in with your registered mobile number and password.</p>
+        <form method="post" class="d-grid gap-3">
+          <div>
+            <label class="form-label fw-semibold">Mobile Number *</label>
+            <input type="tel" name="mobile" pattern="[0-9]{10}" class="form-control form-control-lg" required />
+          </div>
+          <div>
+            <div class="d-flex justify-content-between">
+              <label class="form-label fw-semibold">Password *</label>
+              <a href="{{ url_for('forgot_password') }}" class="small">Forgot Password?</a>
+            </div>
+            <input type="password" name="password" class="form-control form-control-lg" required />
+          </div>
+          <button type="submit" class="btn btn-agri-primary">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

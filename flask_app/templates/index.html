@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body p-4 p-md-5">
+    <p class="text-success fw-semibold mb-2">Minimum Support Price (MSP) Direct Procurement</p>
+    <h1 class="display-6 fw-bold mb-3">Sell Your Harvest Without Mandi Gate Queues</h1>
+    <p class="lead text-muted mb-4">
+      Register your farm details, browse active procurement schedules by district and village, book a slot for a digital token, and track verification through payment.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('register') }}" class="btn btn-agri-primary px-4">Farmer Registration</a>
+      <a href="{{ url_for('schedules') }}" class="btn btn-outline-success px-4">Browse Schedules</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <a href="{{ url_for('register') }}" class="card h-100 text-decoration-none text-dark shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold">Farmer Registration</h5>
+        <p class="small text-muted mb-0">Create your farmer profile with acreage &amp; crop details.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('farmer_login') }}" class="card h-100 text-decoration-none text-dark shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold">Farmer Login</h5>
+        <p class="small text-muted mb-0">View your dashboard, assigned centre, and tokens.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('schedules') }}" class="card h-100 text-decoration-none text-dark shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold">Procurement Schedule</h5>
+        <p class="small text-muted mb-0">Check open mandi dates and remaining slot capacity.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('tracker') }}" class="card h-100 text-decoration-none text-dark shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold">Check Application Status</h5>
+        <p class="small text-muted mb-0">Track Application ID or Token Number without login.</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white fw-bold">Latest Announcements</div>
+  <ul class="list-group list-group-flush">
+    {% for item in alerts %}
+    <li class="list-group-item">
+      <small class="text-success fw-semibold">{{ item.category }} · {{ item.created_at[:10] }}</small>
+      <div class="fw-bold">{{ item.title }}</div>
+      <div class="small text-muted">{{ item.message }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

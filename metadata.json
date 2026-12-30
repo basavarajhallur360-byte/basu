@@ -1,0 +1,6 @@
+{
+  "name": "AgriProcure — Farmers' Procurement Portal",
+  "description": "Digital mandi slot booking, verified farmer registration, and live grain procurement token tracking portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

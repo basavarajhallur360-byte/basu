@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h2 class="fw-bold mb-1">Procurement Schedule</h2>
+    <p class="text-muted mb-4">Filter open centres by crop, district, or village.</p>
+
+    <form method="get" class="row g-2 mb-4">
+      <div class="col-md-3">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search centre or crop..." />
+      </div>
+      <div class="col-md-3">
+        <select name="crop" class="form-select">
+          <option value="All">All Crops</option>
+          {% for c in crops %}
+          <option value="{{ c }}" {% if selected_crop == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="district" class="form-select">
+          <option value="All">All Districts</option>
+          {% for d in districts %}
+          <option value="{{ d }}" {% if selected_district == d %}selected{% endif %}>{{ d }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="village" class="form-select">
+          <option value="All">All Villages</option>
+          {% for v in villages %}
+          <option value="{{ v }}" {% if selected_village == v %}selected{% endif %}>{{ v }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-agri-primary">Filter</button>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Crop Name</th>
+            <th>Procurement Centre</th>
+            <th>Start Date</th>
+            <th>Last Date</th>
+            <th class="text-end">Available Slots</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in schedules %}
+          <tr>
+            <td>
+              <strong>{{ s.crop_name }}</strong>
+              <div class="small text-success tabular-nums">MSP Rs {{ "{:,.0f}".format(s.msp_rate) }}/Qtl</div>
+            </td>
+            <td>
+              {{ s.centre_name }}
+              <div class="small text-muted">{{ s.village }}, {{ s.district }}</div>
+            </td>
+            <td class="tabular-nums">{{ s.start_date }}</td>
+            <td class="tabular-nums">{{ s.last_date }}</td>
+            <td class="text-end tabular-nums fw-semibold">{{ s.available_slots }} / {{ s.total_slots }}</td>
+            <td>
+              {% if s.status == 'Open' %}
+                <span class="status-pill-lg status-open">Open</span>
+              {% elif s.status == 'Filling Fast' %}
+                <span class="status-pill-lg status-fast">Filling Fast</span>
+              {% else %}
+                <span class="status-pill-lg status-closed">Closed</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              {% if s.status != 'Closed' and s.available_slots > 0 %}
+                <a href="{{ url_for('apply_procurement') }}" class="btn btn-sm btn-agri-primary">Book Slot</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

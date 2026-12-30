@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0">Admin Dashboard</h2>
+  <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Sign Out</a>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-white fw-bold">Add Procurement Schedule</div>
+      <div class="card-body">
+        <form method="post" class="d-grid gap-2">
+          <input type="hidden" name="action" value="add_schedule" />
+          <select name="centre_id" class="form-select" required>
+            {% for c in centres %}<option value="{{ c.id }}">{{ c.name }} ({{ c.district }})</option>{% endfor %}
+          </select>
+          <select name="crop_name" class="form-select" required>
+            {% for c in crops %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+          </select>
+          <input type="number" name="msp_rate" class="form-control" placeholder="MSP Rate (Rs/Qtl)" required />
+          <div class="row g-2">
+            <div class="col"><input type="date" name="start_date" class="form-control" required /></div>
+            <div class="col"><input type="date" name="last_date" class="form-control" required /></div>
+          </div>
+          <input type="number" name="total_slots" class="form-control" placeholder="Total Slots" required />
+          <button type="submit" class="btn btn-agri-primary">Add Schedule</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-white fw-bold">Add Procurement Centre</div>
+      <div class="card-body">
+        <form method="post" class="d-grid gap-2">
+          <input type="hidden" name="action" value="add_centre" />
+          <input type="text" name="centre_code" class="form-control" placeholder="Centre Code" required />
+          <input type="text" name="name" class="form-control" placeholder="Centre Name" required />
+          <div class="row g-2">
+            <div class="col"><input type="text" name="village" class="form-control" placeholder="Village" required /></div>
+            <div class="col"><input type="text" name="district" class="form-control" placeholder="District" required /></div>
+          </div>
+          <select name="state" class="form-select">{% for st in states %}<option value="{{ st }}">{{ st }}</option>{% endfor %}</select>
+          <input type="text" name="contact_phone" class="form-control" placeholder="Phone" required />
+          <button type="submit" class="btn btn-outline-success">Add Centre</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-bold">Broadcast Notification</div>
+      <div class="card-body">
+        <form method="post" class="d-grid gap-2">
+          <input type="hidden" name="action" value="broadcast_notification" />
+          <select name="category" class="form-select">
+            {% for cat in notif_categories %}<option value="{{ cat }}">{{ cat }}</option>{% endfor %}
+          </select>
+          <input type="text" name="title" class="form-control" placeholder="Title" required />
+          <textarea name="message" class="form-control" rows="2" placeholder="Message" required></textarea>
+          <button type="submit" class="btn btn-harvest">Publish Alert</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-white fw-bold">Applications &amp; Approvals</div>
+      <div class="card-body">
+        {% for app in applications %}
+        <form method="post" class="border rounded p-3 mb-3">
+          <input type="hidden" name="action" value="update_application" />
+          <input type="hidden" name="app_id" value="{{ app.id }}" />
+          <div class="fw-bold">{{ app.application_id }} · {{ app.token_number }} — {{ app.farmer_name }}</div>
+          <div class="small text-muted mb-2">{{ app.crop_name }} ({{ app.quantity_quintals }} Qtls) · {{ app.centre_name }}</div>
+          <div class="row g-2">
+            <div class="col-md-4">
+              <select name="status" class="form-select form-select-sm">
+                {% for st in app_statuses %}
+                <option value="{{ st }}" {% if app.status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-3">
+              <input type="date" name="allocated_date" value="{{ app.allocated_date or app.preferred_date }}" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-3">
+              <input type="text" name="remarks" value="{{ app.remarks or '' }}" class="form-control form-control-sm" placeholder="Remarks" />
+            </div>
+            <div class="col-md-2 d-grid">
+              <button type="submit" class="btn btn-sm btn-agri-primary">Save</button>
+            </div>
+          </div>
+        </form>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-bold">Manage Schedules (Edit / Delete)</div>
+      <div class="card-body">
+        {% for s in schedules %}
+        <div class="border rounded p-3 mb-2">
+          <form method="post" class="row g-2 align-items-center">
+            <input type="hidden" name="action" value="edit_schedule" />
+            <input type="hidden" name="schedule_id" value="{{ s.id }}" />
+            <div class="col-12 fw-bold">{{ s.crop_name }} — {{ s.centre_name }}</div>
+            <div class="col-md-2"><input type="number" name="msp_rate" value="{{ s.msp_rate|int }}" class="form-control form-control-sm" /></div>
+            <div class="col-md-3"><input type="date" name="start_date" value="{{ s.start_date }}" class="form-control form-control-sm" /></div>
+            <div class="col-md-3"><input type="date" name="last_date" value="{{ s.last_date }}" class="form-control form-control-sm" /></div>
+            <div class="col-md-2"><input type="number" name="available_slots" value="{{ s.available_slots }}" class="form-control form-control-sm" /></div>
+            <input type="hidden" name="total_slots" value="{{ s.total_slots }}" />
+            <input type="hidden" name="status" value="{{ s.status }}" />
+            <div class="col-md-2 d-flex gap-1">
+              <button type="submit" class="btn btn-sm btn-outline-success">Save</button>
+            </div>
+          </form>
+          <form method="post" class="mt-2">
+            <input type="hidden" name="action" value="delete_schedule" />
+            <input type="hidden" name="schedule_id" value="{{ s.id }}" />
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete Schedule</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

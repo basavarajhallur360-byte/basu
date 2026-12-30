@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-1">
+          {% if needs_claim %}First-Run Admin Password Setup{% else %}Administrator Login{% endif %}
+        </h2>
+        <p class="text-muted mb-4">
+          {% if needs_claim %}
+            Choose an administrator password to claim and secure the admin dashboard.
+          {% else %}
+            Sign in with administrator credentials to manage schedules, centres, and approvals.
+          {% endif %}
+        </p>
+        <form method="post" class="d-grid gap-3">
+          <div>
+            <label class="form-label fw-semibold">Username</label>
+            <input type="text" name="username" value="admin" {% if needs_claim %}readonly{% endif %} class="form-control form-control-lg" required />
+          </div>
+          <div>
+            <label class="form-label fw-semibold">Password *</label>
+            <input type="password" name="password" minlength="6" class="form-control form-control-lg" required />
+          </div>
+          <button type="submit" class="btn btn-agri-primary">
+            {% if needs_claim %}Claim &amp; Open Admin Dashboard{% else %}Sign In{% endif %}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
