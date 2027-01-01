@@ -31,6 +31,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   } = usePortal();
 
   const workspaceItems: SidebarNavItem[] = [
+    { id: 'store', label: t.navStore, icon: 'storefront', activeMatch: ['store'] },
     { id: 'home', label: t.navHome, icon: 'home', activeMatch: ['home'] },
     {
       id: 'mandi-3d',

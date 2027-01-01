@@ -6,6 +6,7 @@ export interface TranslationBundle {
   navHome: string;
   navMandi3d: string;
   navSchedules: string;
+  navStore: string;
   navMarket: string;
   navQueues: string;
   navLocator: string;
@@ -43,6 +44,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     navHome: 'Home',
     navMandi3d: '3D Mandi Yard',
     navSchedules: 'Schedules',
+    navStore: 'Crop Store',
     navMarket: 'Live Market',
     navQueues: 'Live Queue',
     navLocator: 'Centre Map',
@@ -101,6 +103,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     navHome: 'ಮುಖಪುಟ',
     navMandi3d: '3D ಮಂಡಿ ನೋಟ',
     navSchedules: 'ಖರೀದಿ ವೇಳಾಪಟ್ಟಿ',
+    navStore: 'ಬೆಳೆ ಸ್ಟೋರ್',
     navMarket: 'ಲೈವ್ ಮಾರುಕಟ್ಟೆ',
     navQueues: 'ಲೈವ್ ಸರತಿ',
     navLocator: 'ಕೇಂದ್ರ ನಕ್ಷೆ',
@@ -159,6 +162,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     navHome: 'होम',
     navMandi3d: '3D मंडी यार्ड',
     navSchedules: 'खरीद अनुसूची',
+    navStore: 'फसल स्टोर',
     navMarket: 'लाइव बाज़ार',
     navQueues: 'लाइव कतार',
     navLocator: 'केंद्र मानचित्र',
@@ -217,6 +221,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     navHome: 'मुख्यपृष्ठ',
     navMandi3d: '3D मंडी यार्ड',
     navSchedules: 'खरेदी वेळापत्रक',
+    navStore: 'पीक स्टोअर',
     navMarket: 'थेट बाजार',
     navQueues: 'लाइव्ह रांग',
     navLocator: 'केंद्र नकाशा',
@@ -275,6 +280,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     navHome: 'ਮੁੱਖ ਪੰਨਾ',
     navMandi3d: '3D ਮੰਡੀ ਯਾਰਡ',
     navSchedules: 'ਖਰੀਦ ਸਮਾਂ-ਸਾਰਣੀ',
+    navStore: 'ਫ਼ਸਲ ਸਟੋਰ',
     navMarket: 'ਲਾਈਵ ਮੰਡੀ',
     navQueues: 'ਲਾਈਵ ਕਤਾਰ',
     navLocator: 'ਕੇਂਦਰ ਨਕਸ਼ਾ',

@@ -21,7 +21,7 @@ export const WarehouseBookingPanel: React.FC<WarehouseBookingPanelProps> = ({
   const [cropName, setCropName] = useState<string>(defaultCrop ?? CROPS[0]);
   const [quantityQuintals, setQuantityQuintals] = useState<string>('40');
   const [durationMonths, setDurationMonths] = useState<string>('3');
-  const [depositDate, setDepositDate] = useState<string>('2026-12-08');
+  const [depositDate, setDepositDate] = useState<string>('2027-01-08');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [issuedReceipt, setIssuedReceipt] = useState<WarehouseBooking | null>(
@@ -268,6 +268,7 @@ export const WarehouseBookingPanel: React.FC<WarehouseBookingPanelProps> = ({
             <input
               type="date"
               required
+              min="2027-01-01"
               value={depositDate}
               onChange={(e) => setDepositDate(e.target.value)}
               className="min-h-[46px] rounded-md border border-light-outline px-3.5 font-mono text-[14px]"

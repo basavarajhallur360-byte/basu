@@ -2,6 +2,7 @@ export type RouteView =
   | 'home'
   | 'mandi-3d'
   | 'schedules'
+  | 'store'
   | 'queues'
   | 'locator'
   | 'market'
@@ -67,7 +68,8 @@ export type CropType =
   | 'Chana (Bengal Gram)'
   | 'Groundnut (Peanut)'
   | 'Cotton (Medium Staple)'
-  | 'Sunflower Seed';
+  | 'Sunflower Seed'
+  | 'Sugarcane';
 
 export type ScheduleStatus =
   | 'Scheduled'
@@ -323,6 +325,31 @@ export interface LiveMarketResponse {
     belowMspCount: number;
     totalArrivalTonnes: number;
   };
+}
+
+export type CropStoreCategory =
+  | 'All'
+  | 'Cereals & Millets'
+  | 'Pulses'
+  | 'Oilseeds'
+  | 'Cash Crops'
+  | 'Spices & Plantation'
+  | 'Fruits & Vegetables';
+
+export interface OrderBagItem {
+  id: string;
+  commodity: string;
+  category: Exclude<CropStoreCategory, 'All'>;
+  variety: string;
+  state: string;
+  district: string;
+  market: string;
+  modalPrice: number;
+  mspRate: number | null;
+  quantityQtl: number;
+  imageUrl: string;
+  season: string;
+  maxMoisturePercent: number | null;
 }
 
 export interface ProcurementApplication {

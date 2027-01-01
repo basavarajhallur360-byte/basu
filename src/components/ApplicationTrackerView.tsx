@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { usePortal } from '../context/PortalContext';
 import { translateStatus } from '../i18n/translations';
 import { ApplicationStatus, PaymentStatus, ProcurementApplication } from '../types';
+import { CustomerBookingStatusPanel } from './CustomerBookingStatusPanel';
 import { DigitalReceiptModal } from './DigitalReceiptModal';
 import { SpeakButton } from './SpeakButton';
 import { TokenQrCode } from './TokenQrCode';
@@ -566,6 +567,8 @@ export const ApplicationTrackerView: React.FC = () => {
           </div>
         </div>
       )}
+
+      <CustomerBookingStatusPanel />
 
       {receiptApp && (
         <DigitalReceiptModal

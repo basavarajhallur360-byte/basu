@@ -226,6 +226,20 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectCropSchedule }) => {
 
                 <button
                   type="button"
+                  onClick={() => navigate('store')}
+                  className="btn-tactile inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-lg border border-light-primary bg-white text-light-primary font-label text-[14px] font-semibold hover:bg-light-secondary-container/40 whitespace-nowrap shrink-0"
+                >
+                  <span
+                    className="material-symbols-outlined text-[20px]"
+                    aria-hidden="true"
+                  >
+                    storefront
+                  </span>
+                  <span>{t.navStore}</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => navigate('schedules')}
                   className="btn-tactile inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-lg border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-[14px] font-semibold hover:bg-light-surface-container whitespace-nowrap shrink-0"
                 >
@@ -915,7 +929,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectCropSchedule }) => {
                     ₹{rate.mspPerQuintal.toLocaleString('en-IN')}
                   </td>
                   <td className="py-3.5 px-4 text-right font-mono text-light-on-surface tabular-nums">
-                    {rate.maxMoisturePercent.toFixed(1)}%
+                    {rate.maxMoisturePercent > 0
+                      ? `${rate.maxMoisturePercent.toFixed(1)}%`
+                      : 'N/A'}
                   </td>
                   <td className="py-3.5 pl-4 text-right">
                     <button

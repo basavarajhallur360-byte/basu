@@ -9,15 +9,18 @@ import { AboutView } from './components/AboutView';
 import { ApplicationTrackerView } from './components/ApplicationTrackerView';
 import { ApplyProcurementView } from './components/ApplyProcurementView';
 import { CentreLocatorView } from './components/CentreLocatorView';
+import { CropStorefrontView } from './components/CropStorefrontView';
 import { FarmerDashboardView } from './components/FarmerDashboardView';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
 import { LiveMarketView } from './components/LiveMarketView';
 import { LiveQueueView } from './components/LiveQueueView';
+import { LiveStatusStrip } from './components/LiveStatusStrip';
 import { LoginView } from './components/LoginView';
 import { Mandi3DWorkspace } from './components/Mandi3DWorkspace';
 import { Navbar } from './components/Navbar';
 import { NotificationsView } from './components/NotificationsView';
+import { OrderBagDrawer } from './components/OrderBagDrawer';
 import { RegisterView } from './components/RegisterView';
 import { SchedulesView } from './components/SchedulesView';
 import { Sidebar } from './components/Sidebar';
@@ -40,6 +43,7 @@ const PortalShell: React.FC = () => {
 
       <div className="flex-1 min-w-0 flex flex-col">
         <Navbar onOpenSidebar={() => setMobileSidebarOpen(true)} />
+        <LiveStatusStrip />
         <main className="flex-1 max-w-[1260px] w-full mx-auto px-4 sm:px-6 py-8">
           <AnimatePresence mode="wait">
             <motion.div
@@ -61,6 +65,7 @@ const PortalShell: React.FC = () => {
                   initialCropFilter={scheduleCropFilter}
                 />
               )}
+              {route === 'store' && <CropStorefrontView />}
               {route === 'market' && <LiveMarketView />}
               {route === 'queues' && <LiveQueueView />}
               {route === 'locator' && <CentreLocatorView />}
@@ -168,6 +173,7 @@ const PortalShell: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      <OrderBagDrawer />
     </div>
   );
 };

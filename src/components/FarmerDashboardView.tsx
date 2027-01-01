@@ -122,68 +122,80 @@ export const FarmerDashboardView: React.FC = () => {
 
   const handleJoinPool = async (applicationId: string) => {
     if (!farmerToken) return;
-    const res = await fetch('/api/farmer/tractor-pool/join', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${farmerToken}`,
-      },
-      body: JSON.stringify({ applicationId }),
-    });
-    if (res.ok) {
-      setBannerMsg(
-        `Shared village tractor-pool confirmed for ${applicationId}. Transport cost reduced by ~28%.`
-      );
-      await loadDashboard();
+    try {
+      const res = await fetch('/api/farmer/tractor-pool/join', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${farmerToken}`,
+        },
+        body: JSON.stringify({ applicationId }),
+      });
+      if (res.ok) {
+        setBannerMsg(
+          `Shared village tractor-pool confirmed for ${applicationId}. Transport cost reduced by ~28%.`
+        );
+        await loadDashboard();
+      }
+    } catch {
+      setActionError('Unable to reach the server to join the tractor pool. Please try again.');
     }
   };
 
   const handlePriorityReschedule = async (app: ProcurementApplication) => {
     if (!farmerToken) return;
-    const nextClearDate = app.schedule_last_date ?? '2026-12-14';
-    const res = await fetch('/api/farmer/reschedule', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${farmerToken}`,
-      },
-      body: JSON.stringify({
-        applicationId: app.application_id,
-        newDate: nextClearDate,
-      }),
-    });
-    if (res.ok) {
-      setBannerMsg(
-        `Priority weather reschedule applied for ${app.token_number}: moved to dry window ${nextClearDate}.`
-      );
-      await loadDashboard();
+    const nextClearDate = app.schedule_last_date ?? '2027-01-14';
+    try {
+      const res = await fetch('/api/farmer/reschedule', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${farmerToken}`,
+        },
+        body: JSON.stringify({
+          applicationId: app.application_id,
+          newDate: nextClearDate,
+        }),
+      });
+      if (res.ok) {
+        setBannerMsg(
+          `Priority weather reschedule applied for ${app.token_number}: moved to dry window ${nextClearDate}.`
+        );
+        await loadDashboard();
+      }
+    } catch {
+      setActionError('Unable to reach the server to reschedule. Please try again.');
     }
   };
 
   const handleToggleIvr = async (app: ProcurementApplication) => {
     if (!farmerToken) return;
     const nextState = !(app.ivr_alerts_enabled === 1);
-    const res = await fetch(
-      `/api/farmer/applications/${app.application_id}/ivr`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${farmerToken}`,
-        },
-        body: JSON.stringify({ enabled: nextState }),
+    try {
+      const res = await fetch(
+        `/api/farmer/applications/${app.application_id}/ivr`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${farmerToken}`,
+          },
+          body: JSON.stringify({ enabled: nextState }),
+        }
+      );
+      if (res.ok) {
+        if (nextState) {
+          setIvrDemoPreview({
+            alert24h: `[24h Advance SMS/WhatsApp to +91 ${farmer?.mobile}]: "Reminder: Token ${app.token_number} at ${app.centre_name} is tomorrow (${app.allocated_date ?? app.preferred_date}, ${app.arrival_window ?? '08:00 AM – 10:00 AM'}). Verify moisture < 14% and carry land record copy."`,
+            alert2h: `[2h Gate Call & WhatsApp to +91 ${farmer?.mobile}]: "Gate Entry Alert: Your turn for ${app.token_number} begins in 2 hours (${app.arrival_window ?? '08:00 AM – 10:00 AM'}). Proceed with your offline QR pass."`,
+          });
+        } else {
+          setIvrDemoPreview(null);
+        }
+        await loadDashboard();
       }
-    );
-    if (res.ok) {
-      if (nextState) {
-        setIvrDemoPreview({
-          alert24h: `[24h Advance SMS/WhatsApp to +91 ${farmer?.mobile}]: "Reminder: Token ${app.token_number} at ${app.centre_name} is tomorrow (${app.allocated_date ?? app.preferred_date}, ${app.arrival_window ?? '08:00 AM – 10:00 AM'}). Verify moisture < 14% and carry land record copy."`,
-          alert2h: `[2h Gate Call & WhatsApp to +91 ${farmer?.mobile}]: "Gate Entry Alert: Your turn for ${app.token_number} begins in 2 hours (${app.arrival_window ?? '08:00 AM – 10:00 AM'}). Proceed with your offline QR pass."`,
-        });
-      } else {
-        setIvrDemoPreview(null);
-      }
-      await loadDashboard();
+    } catch {
+      setActionError('Unable to update IVR alert preference right now. Please try again.');
     }
   };
 

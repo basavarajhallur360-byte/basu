@@ -49,6 +49,11 @@ export const ApplyProcurementView: React.FC = () => {
     selectedScheduleIdForApply,
     setSelectedTrackerQuery,
     navigate,
+    orderBag,
+    bagTotalQtl,
+    bagTotalValue,
+    openBag,
+    clearBag,
   } = usePortal();
 
   const openSchedules = useMemo(
@@ -95,7 +100,9 @@ export const ApplyProcurementView: React.FC = () => {
   );
   const [quantityQuintals, setQuantityQuintals] = useState<string>('25');
   const [preferredDate, setPreferredDate] = useState<string>(
-    initialSchedule?.start_date ?? '2026-12-06'
+    initialSchedule?.start_date && initialSchedule.start_date >= '2027-01-01'
+      ? initialSchedule.start_date
+      : '2027-01-06'
   );
   const [vehicleNumber, setVehicleNumber] = useState<string>(
     initialSchedule?.state === 'Karnataka' ? 'KA-25-TR-4412' : 'HR-05-AT-4412'
@@ -626,6 +633,70 @@ export const ApplyProcurementView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-6 max-w-4xl mx-auto">
+      {orderBag.length > 0 && bookingMode === 'mandi' && (
+        <section className="rounded-xl border border-light-primary/35 bg-light-secondary-container/40 p-4 md:p-5 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-headline text-[16px] font-bold text-light-on-surface">
+                Order Bag Ready for Checkout ({orderBag.length}{' '}
+                {orderBag.length === 1 ? 'crop' : 'crops'} · {bagTotalQtl} Qtl)
+              </h2>
+              <p className="font-body text-[13px] text-light-on-surface-variant tabular-nums">
+                Estimated total payout: ₹{bagTotalValue.toLocaleString('en-IN')} · Complete mandi slot details below.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openBag}
+                className="min-h-[36px] px-3 py-1.5 rounded-md border border-light-primary bg-white text-light-primary font-label text-[12px] font-semibold hover:bg-light-surface-container whitespace-nowrap"
+              >
+                Edit Bag
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const first = orderBag[0];
+                  if (first) {
+                    setQuantityQuintals(String(first.quantityQtl));
+                    const match = openSchedules.find((s) =>
+                      s.crop_name
+                        .toLowerCase()
+                        .includes(first.commodity.toLowerCase().split(' (')[0])
+                    );
+                    if (match) {
+                      setSelectedCrop(match.crop_name);
+                      setScheduleId(match.id);
+                    }
+                  }
+                }}
+                className="min-h-[36px] px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-[12px] font-semibold hover:bg-forest-emerald whitespace-nowrap"
+              >
+                Apply Qty
+              </button>
+              <button
+                type="button"
+                onClick={clearBag}
+                className="min-h-[36px] px-2.5 py-1.5 rounded-md font-label text-[12px] font-semibold text-light-error hover:underline whitespace-nowrap"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2 text-[12px] text-light-on-surface">
+            {orderBag.map((item) => (
+              <span
+                key={item.id}
+                className="px-2.5 py-1 rounded-md bg-white border border-light-outline-variant font-body tabular-nums"
+              >
+                {item.commodity} · {item.quantityQtl} Qtl
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Mode Switcher: Place Order | Cancel Existing Order | Warehouse Storage */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 shadow-sm">
         <span className="font-label text-[14px] font-semibold text-light-on-surface">
@@ -1098,7 +1169,11 @@ export const ApplyProcurementView: React.FC = () => {
                 <input
                   type="date"
                   required
-                  min={activeSchedule?.start_date}
+                  min={
+                    activeSchedule?.start_date && activeSchedule.start_date >= '2027-01-01'
+                      ? activeSchedule.start_date
+                      : '2027-01-01'
+                  }
                   max={activeSchedule?.last_date}
                   value={preferredDate}
                   onChange={(e) => setPreferredDate(e.target.value)}
@@ -1231,7 +1306,11 @@ export const ApplyProcurementView: React.FC = () => {
                             <input
                               type="date"
                               required
-                              min={lotSched?.start_date}
+                              min={
+                                lotSched?.start_date && lotSched.start_date >= '2027-01-01'
+                                  ? lotSched.start_date
+                                  : '2027-01-01'
+                              }
                               max={lotSched?.last_date}
                               value={lot.preferredDate}
                               onChange={(e) => {

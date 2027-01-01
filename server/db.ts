@@ -1194,3 +1194,35 @@ export function getOrCreateHmacSecret(): string {
   return generated;
 }
 
+// Ensure all schedule & booking dates start from 2027-01-01 onward
+try {
+  db.exec(`
+    UPDATE schedules
+    SET start_date = '2027-01-' || substr(start_date, 9, 2)
+    WHERE start_date LIKE '2026-12-%';
+
+    UPDATE schedules
+    SET last_date = '2027-01-' || substr(last_date, 9, 2)
+    WHERE last_date LIKE '2026-12-%';
+
+    UPDATE schedules
+    SET start_date = '2027-01-01', last_date = '2027-01-15'
+    WHERE start_date LIKE '2026-11-%';
+
+    UPDATE applications
+    SET preferred_date = '2027-01-' || substr(preferred_date, 9, 2)
+    WHERE preferred_date LIKE '2026-12-%';
+
+    UPDATE applications
+    SET allocated_date = '2027-01-' || substr(allocated_date, 9, 2)
+    WHERE allocated_date LIKE '2026-12-%';
+
+    UPDATE warehouse_bookings
+    SET deposit_date = '2027-01-' || substr(deposit_date, 9, 2)
+    WHERE deposit_date LIKE '2026-12-%';
+  `);
+} catch {
+  // Ignore if optional table not yet initialized
+}
+
+

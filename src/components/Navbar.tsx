@@ -14,12 +14,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSidebar }) => {
     language,
     setLanguage,
     t,
+    bagTotalQtl,
+    openBag,
   } = usePortal();
 
   const routeTitles: Record<RouteView, string> = {
     home: t.navHome,
     'mandi-3d': t.navMandi3d,
     schedules: t.navSchedules,
+    store: t.navStore,
     market: t.navMarket,
     queues: t.navQueues,
     locator: t.navLocator,
@@ -38,9 +41,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSidebar }) => {
     label: string;
     activeMatch: RouteView[];
   }[] = [
+    { id: 'store', label: t.navStore, activeMatch: ['store'] },
     { id: 'home', label: t.navHome, activeMatch: ['home'] },
     { id: 'market', label: t.navMarket, activeMatch: ['market'] },
-    { id: 'mandi-3d', label: t.navMandi3d, activeMatch: ['mandi-3d'] },
     { id: 'schedules', label: t.navSchedules, activeMatch: ['schedules', 'apply'] },
     { id: 'about', label: t.navAbout, activeMatch: ['about'] },
     currentFarmer
@@ -134,6 +137,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSidebar }) => {
             <option value="mr">मराठी (Marathi)</option>
             <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
           </select>
+
+          <button
+            type="button"
+            onClick={openBag}
+            aria-label={`Open Order Bag (${bagTotalQtl} quintals)`}
+            className="btn-tactile inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-md bg-harvest-yellow text-on-harvest font-label text-[13px] font-bold hover:brightness-95 whitespace-nowrap shrink-0 tabular-nums"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              shopping_bag
+            </span>
+            <span>Bag{bagTotalQtl > 0 ? ` (${bagTotalQtl})` : ''}</span>
+          </button>
         </div>
       </div>
     </header>

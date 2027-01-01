@@ -95,6 +95,7 @@ export const CROPS: CropType[] = [
   'Groundnut (Peanut)',
   'Cotton (Medium Staple)',
   'Sunflower Seed',
+  'Sugarcane',
 ];
 
 export const CROP_RATES: CropRate[] = [
@@ -175,5 +176,11 @@ export const CROP_RATES: CropRate[] = [
     mspPerQuintal: 7280,
     maxMoisturePercent: 9.0,
     season: 'Rabi 2026–27',
+  },
+  {
+    crop: 'Sugarcane',
+    mspPerQuintal: 340,
+    maxMoisturePercent: 0,
+    season: 'Annual (FRP)',
   },
 ];

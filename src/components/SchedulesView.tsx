@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { usePortal } from '../context/PortalContext';
+import { classifyCropCategory, getCropImage } from '../data/cropCatalog';
 import { CROPS } from '../data/procurementData';
 import { translateStatus } from '../i18n/translations';
 import {
@@ -184,6 +185,8 @@ export const SchedulesView: React.FC<SchedulesViewProps> = ({
     refreshSchedules,
     refreshScheduleHistory,
     setSelectedScheduleIdForApply,
+    addToBag,
+    openBag,
   } = usePortal();
 
   const [cropFilter, setCropFilter] = useState<string>(initialCropFilter);
@@ -341,16 +344,40 @@ export const SchedulesView: React.FC<SchedulesViewProps> = ({
     }
   };
 
+  const handleAddSlotToCart = (item: ProcurementScheduleItem) => {
+    const cat = classifyCropCategory(item.crop_name);
+    addToBag({
+      id: `slot-${item.id}`,
+      commodity: item.crop_name,
+      category: cat,
+      variety: item.start_date,
+      state: item.state,
+      district: item.district,
+      market: item.centre_name,
+      modalPrice: item.msp_rate,
+      mspRate: item.msp_rate,
+      quantityQtl: 10,
+      imageUrl: getCropImage(item.crop_name, cat),
+      season: item.timings ?? 'Mandi Slot',
+      maxMoisturePercent: null,
+    });
+    openBag();
+  };
+
   const handleCheckWeather = async (item: ProcurementScheduleItem) => {
-    const res = await fetch(`/api/weather/check/${item.id}`);
-    if (res.ok) {
-      const data = (await res.json()) as {
-        source: string;
-        weatherRisk: string;
-        rainProbability: number;
-        maxTempC: number;
-      };
-      setLiveWeatherMap((prev) => ({ ...prev, [item.id]: data }));
+    try {
+      const res = await fetch(`/api/weather/check/${item.id}`);
+      if (res.ok) {
+        const data = (await res.json()) as {
+          source: string;
+          weatherRisk: string;
+          rainProbability: number;
+          maxTempC: number;
+        };
+        setLiveWeatherMap((prev) => ({ ...prev, [item.id]: data }));
+      }
+    } catch {
+      // Ignore transient network errors during weather lookup
     }
   };
 
@@ -551,6 +578,7 @@ export const SchedulesView: React.FC<SchedulesViewProps> = ({
 
             <input
               type="date"
+              min="2027-01-01"
               aria-label="Filter by Procurement Date"
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
@@ -900,6 +928,15 @@ export const SchedulesView: React.FC<SchedulesViewProps> = ({
                                 : translateStatus(item.status, language)
                               : 'Book Order'}
                           </button>
+                          {!isUnavailable && (
+                            <button
+                              type="button"
+                              onClick={() => handleAddSlotToCart(item)}
+                              className="min-h-[32px] px-3 py-1 rounded-md border border-light-primary text-light-primary bg-white font-label text-[12px] font-semibold whitespace-nowrap hover:bg-light-secondary-container/40 transition-colors"
+                            >
+                              + Booking Cart
+                            </button>
+                          )}
                           {isUnavailable &&
                             item.nearby_alternates &&
                             item.nearby_alternates.length > 0 && (
@@ -1079,6 +1116,15 @@ export const SchedulesView: React.FC<SchedulesViewProps> = ({
                             : translateStatus(item.status, language)
                           : 'Book Order'}
                       </button>
+                      {!isUnavailable && (
+                        <button
+                          type="button"
+                          onClick={() => handleAddSlotToCart(item)}
+                          className="min-h-[42px] px-4 py-2 rounded-md border border-light-primary text-light-primary bg-white font-label text-[13px] font-semibold whitespace-nowrap hover:bg-light-secondary-container/40 transition-colors"
+                        >
+                          + Booking Cart
+                        </button>
+                      )}
                     </div>
                   </div>
 

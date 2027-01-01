@@ -114,17 +114,24 @@ export const LoginView: React.FC = () => {
         <div className="flex flex-wrap gap-2.5 pt-2 border-t border-white/15">
           <button
             type="button"
-            onClick={() => navigate('market')}
-            className="min-h-[42px] px-4 py-2 rounded-md bg-harvest-yellow text-on-harvest font-label text-[13px] font-semibold hover:opacity-95 whitespace-nowrap"
+            onClick={() => navigate('store')}
+            className="min-h-[42px] px-4 py-2 rounded-md bg-harvest-yellow text-on-harvest font-label text-[13px] font-bold hover:opacity-95 whitespace-nowrap"
           >
-            View Live Market Rates
+            Browse Crop Store
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('market')}
+            className="min-h-[42px] px-4 py-2 rounded-md border border-white/35 text-white font-label text-[13px] font-semibold hover:bg-white/10 whitespace-nowrap"
+          >
+            Live Market Rates
           </button>
           <button
             type="button"
             onClick={() => navigate('home')}
             className="min-h-[42px] px-4 py-2 rounded-md border border-white/35 text-white font-label text-[13px] font-semibold hover:bg-white/10 whitespace-nowrap"
           >
-            Explore Portal Home
+            Portal Home
           </button>
         </div>
       </aside>
